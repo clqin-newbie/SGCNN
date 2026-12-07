@@ -1,0 +1,58 @@
+Global:
+    run_mode: "Training"  
+    # 使用的模型
+    model_name: "SGCNN" 
+    # Path to data files
+    data_path: './data'
+    target_name: "targets.csv"
+    # data_path: "/home/gengzi/python/GNN/test/data/bulk_data/bulk_data"
+    # data_path: "/home/gengzi/python/GNN/cgcnndefect/cgcnndefect/examples/OxideMLpaper1/cgcnn"
+    # 随机数种子
+    seed: 20
+
+#{Training, Predict, Repeat, CV, Hyperparameter, Ensemble, Analysis}
+Training:
+    job_name: "my_train_job"     
+    load_model: False
+    model_path: "./saved_model/sgcnn.pth"
+
+    model_save_path: "./saved_model/sgcnn.pth"
+    #Ratios for train/val/test split out of a total of 1  
+    train_ratio: 0.8
+    val_ratio: 0.1
+
+    # 训练参数选择
+    # Loss functions (from pytorch) examples: l1_loss, mse_loss, binary_cross_entropy
+    loss: "l1_loss" 
+    epochs: 20
+    lr: 0.00003
+    batch_size: 64
+    optimizer: "Adam"
+    optimizer_args: {"weight_decay":0.02}
+    scheduler: "ReduceLROnPlateau"
+    scheduler_args: {"mode":"min", "factor":0.8, "patience":5, "min_lr":0.0000001, "threshold":0.0002}
+
+
+Predicting:
+    job_name: "my_predict_job"    
+    model_path: "./saved_model/sgcnn.pth"
+    # Loss functions (from pytorch) examples: l1_loss, mse_loss, binary_cross_entropy
+    loss: "l1_loss"
+    load_model: True
+
+Processing:
+    #graph specific settings 
+    type: "bulk+surf" # surf or bulk+surf
+    num_graph: "all"  # 需要加载的样本数量
+    graph_max_radius : 5  # A
+    graph_max_neighbors : 12 
+    edge_features: True  # 高斯处理
+    graph_edge_length : 50   # edge属性长度
+    bulk_location: "centre" # 'bottom or centre'
+    "bulk_ratio": 0.3
+
+
+
+
+
+    

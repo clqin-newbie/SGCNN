@@ -1,0 +1,17 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Editors / notebooks
+.vscode/
+.ipynb_checkpoints/
+
+# Large or machine-local data, caches and run outputs
+data/
+results/
+exp/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
