@@ -233,31 +233,8 @@ def get_wulff(file):
     bulk = load_bulk(file)
     miller_indcies = [eval(i) for i in df_min['miller_index'].tolist()]
     e_surf_list1 = df_min['surface_energy'].tolist() 
-    print(miller_indcies)
-    print(e_surf_list1)
-    # miller_indcies = [(1, 0, 0), (1, 1, 0), (1, 1, 1), (2, 1, 0), (2, 1, 1), (2, 2, 1)]
-    # e_surf_list1 = [0.04625, 0.04423, 0.05194, 0.05440, 0.05785, 0.06114]
     miller_indcies = [(1, 0, 0), (1, 1, 0), (1, 1, 1), (2, 1, 0), (2, 1, 1), (2, 2, 1)]
     e_surf_list1 = [0.12124, 0.07500, 0.08448, 0.09166, 0.09976, 0.08875]
-    # miller_indcies = [
-    #     (0, 0, 1), (0, 1, 0), (0, 1, 1), (0, 1, 2), (0, 2, 1),
-    #     (1, 0, 0), (1, 0, 1), (1, 0, 2),
-    #     (1, 1, 0), (1, 1, 1), (1, 1, 2),
-    #     (1, 2, 0), (1, 2, 1), (1, 2, 2),
-    #     (2, 0, 1),
-    #     (2, 1, 0), (2, 1, 1), (2, 1, 2),
-    #     (2, 2, 1),
-    # ]
-
-    # e_surf_list1 = [
-    #     0.14783, 0.11749, 0.14188, 0.13301, 0.14014,
-    #     0.11870, 0.14196, 0.14349,
-    #     0.14421, 0.14394, 0.12920,
-    #     0.13368, 0.14602, 0.14368,
-    #     0.14493,
-    #     0.13664, 0.14321, 0.14035,
-    #     0.14868,
-    # ]
     e_surf_list2 = [i * 16.02176634 for i in df_min['surface_energy'].tolist()] 
     wulff = Wulff(bulk.lattice, miller_indcies, e_surf_list=e_surf_list1)
     area_dict = wulff.area_fraction_dict
@@ -279,10 +256,9 @@ def get_wulff(file):
         'Anisotropy': [anisotropy]
     } 
     # print(info_dict)
-    print(info_dict2)
     fig = wulff.get_plotly()
     wulff.get_plot()
-    # plt.savefig(work_dir.joinpath('wulff.jpg'), dpi=600)
+    plt.savefig(work_dir.joinpath('wulff.jpg'), dpi=600)
     return fig, pd.DataFrame(info_dict), pd.DataFrame(info_dict2), str(work_dir)
     # wulff.show(color_set='YlGnBu')
 
